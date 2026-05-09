@@ -1,0 +1,28 @@
+{
+  "name": "yosemite-compiler",
+  "version": "0.0.0",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "scripts": {
+    "build": "pnpm exec tsx src/runtime/gen-shims.ts && pnpm exec tsc",
+    "test": "pnpm exec vitest run",
+    "test:watch": "pnpm exec vitest",
+    "test:corpus": "pnpm exec vitest run test/controller.test.ts test/smoke/controller.test.ts test/smoke/molang-files.test.ts",
+    "test:semantic": "pnpm exec vitest run test/semantic",
+    "gen-shims": "pnpm exec tsx src/runtime/gen-shims.ts"
+  },
+  "devDependencies": {
+    "@types/node": "*",
+    "tsx": "^4.21.0",
+    "typescript": "^6.0.3",
+    "vitest": "^4.1.5",
+    "wasmoon": "^1.16.0"
+  }
+}
